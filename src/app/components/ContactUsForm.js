@@ -25,7 +25,7 @@ export default function ContactUsForm({
         <p className="text-gray-600 mb-6">We'll get back to you soon.</p>
         <button
           type="button"
-          onClick={() => (window.location.href = "/")}
+          onClick={() => (window.location.href = window.location.pathname.startsWith("/skrew") ? "/skrew" : "/")}
           className="w-full py-3 px-6 rounded-xl text-white font-medium text-lg bg-blue-600 hover:bg-blue-700 transition-colors duration-200 shadow-lg cursor-pointer"
         >
           Back to Skrew Home

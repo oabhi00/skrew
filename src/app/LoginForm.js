@@ -12,6 +12,13 @@ import { useRouter } from "next/navigation";
 import LoadingTransition from "./LoadingTransition";
 import Footer from "./components/Footer";
 
+const getBasePath = () => {
+  if (typeof window !== "undefined") {
+    return window.location.pathname.startsWith("/skrew") ? "/skrew" : "";
+  }
+  return "";
+};
+
 // Animation styles
 const fadeInUp = {
   initial: { opacity: 0, transform: "translateY(20px)" },
@@ -154,7 +161,7 @@ export default function LoginForm({ onLoginSuccess }) {
             if (onLoginSuccess) {
               onLoginSuccess(userCredential.user, userData.isMaster);
             }
-            router.push("/dashboard");
+            router.push(getBasePath() + "/dashboard");
           }, 9000);
         } catch (error) {
           if (error.code === "auth/user-not-found") {
@@ -479,7 +486,7 @@ export default function LoginForm({ onLoginSuccess }) {
         {/* Back to Landing Page Button */}
         <div className="absolute top-4 left-4 z-20">
           <button
-            onClick={() => router.push("/")}
+            onClick={() => router.push(getBasePath() || "/")}
             className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors"
           >
             <svg

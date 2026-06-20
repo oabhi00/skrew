@@ -6,6 +6,13 @@ import { ref, get } from "firebase/database";
 import { useRouter } from "next/navigation";
 import Footer from "../components/Footer";
 
+const getBasePath = () => {
+  if (typeof window !== "undefined") {
+    return window.location.pathname.startsWith("/skrew") ? "/skrew" : "";
+  }
+  return "";
+};
+
 export default function WelcomePage() {
   const router = useRouter();
   const [isMaster, setIsMaster] = useState(null);
@@ -31,7 +38,7 @@ export default function WelcomePage() {
   const handleSignOut = async () => {
     await signOut(auth);
     window.sessionStorage.removeItem("isMaster");
-    router.push("/");
+    router.push(getBasePath() || "/");
   };
 
   if (loading || isMaster === null) {

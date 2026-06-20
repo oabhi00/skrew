@@ -3,6 +3,13 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import ContactUsForm from "../components/ContactUsForm";
 
+const getBasePath = () => {
+  if (typeof window !== "undefined") {
+    return window.location.pathname.startsWith("/skrew") ? "/skrew" : "";
+  }
+  return "";
+};
+
 export default function ContactPage() {
   const router = useRouter();
   const [formData, setFormData] = useState({
@@ -30,7 +37,7 @@ export default function ContactPage() {
         setSuccess(true);
         setFormData({ name: "", email: "", message: "" });
         setTimeout(() => {
-          router.push("/");
+          router.push(getBasePath() || "/");
         }, 3000);
       } else {
         throw new Error("Failed to send message");
@@ -54,7 +61,7 @@ export default function ContactPage() {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 flex items-center justify-center">
       <div className="absolute top-0 left-0 right-0 p-6">
         <button
-          onClick={() => router.push("/")}
+          onClick={() => router.push(getBasePath() || "/")}
           className="text-gray-600 hover:text-gray-900 flex items-center gap-2 transition-colors cursor-pointer"
         >
           <svg

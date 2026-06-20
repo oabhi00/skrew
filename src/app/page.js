@@ -8,6 +8,13 @@ import StatsSection from "./components/StatsSection";
 import TestimonialsSection from "./components/TestimonialsSection";
 import { auth } from "./firebase";
 
+const getBasePath = () => {
+  if (typeof window !== "undefined") {
+    return window.location.pathname.startsWith("/skrew") ? "/skrew" : "";
+  }
+  return "";
+};
+
 export default function SkrewLandingPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
@@ -230,14 +237,14 @@ export default function SkrewLandingPage() {
 
   const handleContactClick = (e) => {
     e.preventDefault();
-    router.push("/contact");
+    router.push(getBasePath() + "/contact");
   };
 
   const handleGetStarted = () => {
     if (auth.currentUser) {
-      router.push("/dashboard");
+      router.push(getBasePath() + "/dashboard");
     } else {
-      router.push("/dashboard");
+      router.push(getBasePath() + "/dashboard");
     }
   };
 
