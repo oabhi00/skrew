@@ -1,0 +1,51 @@
+{
+  "name": "hughjass",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@headlessui/react": "^2.2.4",
+    "@heroicons/react": "^2.2.0",
+    "@mui/material": "^7.1.1",
+    "@zxing/browser": "^0.1.4",
+    "@zxing/library": "^0.21.0",
+    "chart.js": "^4.4.9",
+    "exceljs": "^4.4.0",
+    "firebase": "^11.9.0",
+    "html2canvas": "^1.4.1",
+    "lottie-react": "^2.4.1",
+    "next": "15.3.3",
+    "next-barcode": "^1.5.0",
+    "react": "^19.0.0",
+    "react-chartjs-2": "^5.3.0",
+    "react-dom": "^19.0.0",
+    "react-firebase-hooks": "^5.1.1",
+    "react-type-animation": "^3.2.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "sharp": "^0.34.2",
+    "tailwindcss": "^4"
+  },
+  "description": "Hi Abhijith!!!\r Hello\r yo macha nice work\r how much shagun you want?\r Deployment!\r macha nice work\r fixed uhuhu\r very nice",
+  "main": "fix_account.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oabhi00/hughjass.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/oabhi00/hughjass/issues"
+  },
+  "homepage": "https://github.com/oabhi00/hughjass#readme"
+}
