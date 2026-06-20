@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Lottie from 'lottie-react';
 import styles from './loading.module.css';
-import rubikAnimation from '@/../public/rubiks.json';
+import rubikAnimation from '@public/rubiks.json';
 
 export default function Loading({ onLoadComplete }) {
   useEffect(() => {

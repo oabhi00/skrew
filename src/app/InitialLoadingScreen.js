@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect } from 'react';
 import Lottie from 'lottie-react';
-import rubiksCubeAnimation from '../../public/rubiks.json';
+import rubiksCubeAnimation from '@public/rubiks.json';
 
 export default function InitialLoadingScreen({ onComplete }) {
   const [mounted, setMounted] = useState(false);
